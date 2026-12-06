@@ -1,0 +1,9 @@
+.venv/
+.env
+data/
+airflow/
+logs/
+*.log
+*.parquet
+__pycache__/
+*.pyc

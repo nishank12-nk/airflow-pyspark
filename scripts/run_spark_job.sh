@@ -2,6 +2,7 @@
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export PYSPARK_PYTHON="${PROJECT_ROOT}/.venv/bin/python"
 
 log() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') [INFO] $*"

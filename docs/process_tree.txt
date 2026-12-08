@@ -1,0 +1,13 @@
+systemd,1 splash
+  `-systemd,3442 --user
+      `-gnome-terminal-,311686
+          `-bash,311694
+              `-airflow,662745 /home/nishank/data-engineering-task/task-a/.venv-airflow/bin/airflow standalone
+                  `-airflow,662776 /home/nishank/data-engineering-task/task-a/.venv-airflow/bin/airflow scheduler
+                      `-airflow worker ,662864
+                          `-airflow worker ,665642
+                              `-bash,665645 /home/nishank/data-engineering-task/task-a/scripts/run_spark_job.sh 2026-12-06 300
+                                  `-java,665649 -cp /home/nishank/data-engineering-task/task-a/.venv/lib/python3.12/site-packages/pyspark/conf:/home/nishank/data-engineering-task/task-a/.venv/lib/python3.12/site-packages/pyspark/jars/* -Xmx1g -XX:+IgnoreUnrecognizedVMOptions --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.nio=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/jdk.internal.ref=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-opens=java.base/sun.nio.cs=ALL-UNNAMED --add-opens=java.base/sun.security.action=ALL-UNNAMED --add-opens=java.base/sun.util.calendar=ALL-UNNAMED --add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED -Djdk.reflect.useDirectMethodHandle=false org.apache.spark.deploy.SparkSubmit --master local[2] /home/nishank/data-engineering-task/task-a/jobs/sales_summary.py --batch-date 2026-12-06 --hold-seconds 300
+                                      `-python,665716 /home/nishank/data-engineering-task/task-a/jobs/sales_summary.py --batch-date 2026-12-06 --hold-seconds 300
+                                          |-{python},665721
+                                          `-{python},665782

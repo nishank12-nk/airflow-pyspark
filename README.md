@@ -156,6 +156,7 @@ and how they communicate).
 - `docs/screenshots/run1_success.png`: successful run, `hold_seconds` 0
 - `docs/screenshots/run2_success_hold300.png`: successful run, `hold_seconds` 300
 - `docs/screenshots/retry_demo_audit_log.png`: failed task retried and succeeded
+- `docs/screenshots/runs_list_scheduled.png`: runs list; the run of type Scheduled started on its own at 06:00 IST on 2026-12-08 and succeeded (batch date 2026-12-07)
 
 ## Notes
 

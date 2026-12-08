@@ -27,6 +27,7 @@ with DAG(
     max_active_runs=1,
     default_args=default_args,
     params={
+        "hold_seconds": Param(0, type="integer", minimum=0, description="Seconds to hold Spark alive for process tracing."),
         "batch_date": Param(
             "",
             type="string",
@@ -63,8 +64,8 @@ with DAG(
 
     spark_summary = BashOperator(
         task_id="spark_summary",
-        bash_command=f'{SCRIPTS_DIR}/run_spark_job.sh "$BATCH_DATE"',
-        env={"BATCH_DATE": BATCH_DATE_XCOM},
+        bash_command=f'{SCRIPTS_DIR}/run_spark_job.sh "$BATCH_DATE" "$HOLD_SECONDS"',
+        env={"BATCH_DATE": BATCH_DATE_XCOM, "HOLD_SECONDS": "{{ params.hold_seconds }}"},
         append_env=True,
         execution_timeout=timedelta(minutes=15),
     )
